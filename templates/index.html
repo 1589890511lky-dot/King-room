@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创作助手 · 短视频文案</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="/">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 3L4 9v12h16V9l-8-6z" fill="currentColor" opacity=".15"/><path d="M8 14h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <span class="brand-text">创作助手</span>
+            </a>
+            <span class="topbar-badge">文案生成</span>
+        </div>
+    </nav>
+
+    <div class="app">
+        <header class="banner">
+            <div class="banner-content">
+                <p class="banner-tag">✨ 对标抖音图文爆款结构</p>
+                <h1>一键生成<br><span>镜头感种草文案</span></h1>
+                <p class="banner-desc">📸 今日镜头 · 💎 客户金句 · ✨ 情绪升华 · 密集话题标签</p>
+            </div>
+            <div class="banner-deco" aria-hidden="true"></div>
+        </header>
+
+        <main class="workspace">
+            <aside class="panel creator-panel">
+                <div class="panel-head">
+                    <h2>创作设置</h2>
+                    <p>填写信息，AI 模板为你组装脚本</p>
+                </div>
+
+                <form id="generate-form" class="creator-form">
+                    <div class="field">
+                        <label class="field-label" for="topic">主题 / 产品</label>
+                        <input type="text" id="topic" name="topic" class="field-input"
+                            placeholder="例如：美白点滴、NAD+抗衰、夏季护肤" required>
+                    </div>
+
+                    <div class="field">
+                        <span class="field-label">内容类型</span>
+                        <input type="hidden" name="video_type" id="video_type" value="种草">
+                        <div class="chips" data-target="video_type">
+                            <button type="button" class="chip active" data-value="种草">种草</button>
+                            <button type="button" class="chip" data-value="探店">探店</button>
+                            <button type="button" class="chip" data-value="干货">干货</button>
+                            <button type="button" class="chip" data-value="剧情">剧情</button>
+                            <button type="button" class="chip" data-value="情感">情感</button>
+                            <button type="button" class="chip" data-value="搞笑">搞笑</button>
+                            <button type="button" class="chip" data-value="科普">科普</button>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label class="field-label" for="platform">发布平台</label>
+                            <div class="select-wrap">
+                                <select id="platform" name="platform" class="field-select">
+                                    <option value="抖音" selected>抖音</option>
+                                    <option value="小红书">小红书</option>
+                                    <option value="快手">快手</option>
+                                    <option value="B站">B站</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="duration">视频时长</label>
+                            <div class="select-wrap">
+                                <select id="duration" name="duration" class="field-select">
+                                    <option value="15">15 秒</option>
+                                    <option value="30" selected>30 秒</option>
+                                    <option value="60">60 秒</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <span class="field-label">语气风格</span>
+                        <input type="hidden" name="tone" id="tone" value="轻松">
+                        <div class="chips chips-tone" data-target="tone">
+                            <button type="button" class="chip active" data-value="轻松">轻松</button>
+                            <button type="button" class="chip" data-value="治愈">治愈</button>
+                            <button type="button" class="chip" data-value="热血">热血</button>
+                            <button type="button" class="chip" data-value="正式">正式</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="submit-btn">
+                        <span class="btn-text">开始生成</span>
+                    </button>
+                </form>
+            </aside>
+
+            <section class="panel preview-panel">
+                <div class="panel-head panel-head-row">
+                    <div>
+                        <h2>创作预览</h2>
+                        <p id="preview-subtitle">完成设置后，脚本将展示在这里</p>
+                    </div>
+                    <button type="button" id="copy-all-btn" class="btn-outline" hidden>复制全文</button>
+                </div>
+
+                <div id="placeholder" class="empty-state">
+                    <div class="empty-icon" aria-hidden="true">📝</div>
+                    <p class="empty-title">还没有文案</p>
+                    <p class="empty-desc">在左侧填写主题并点击「开始生成」<br>你的笔记脚本会出现在这里</p>
+                </div>
+
+                <div id="result" class="note-feed" hidden>
+                    <article class="note-card" data-copy="titles">
+                        <header class="note-card-head">
+                            <span class="note-badge">标题</span>
+                            <button type="button" class="btn-copy" data-section="titles">复制</button>
+                        </header>
+                        <ul id="titles" class="title-list"></ul>
+                    </article>
+
+                    <article class="note-card" data-copy="hook">
+                        <header class="note-card-head">
+                            <span class="note-badge badge-hook">吸睛标题 / 镜头</span>
+                            <button type="button" class="btn-copy" data-section="hook">复制</button>
+                        </header>
+                        <p id="hook" class="note-body"></p>
+                    </article>
+
+                    <article class="note-card note-card-featured" data-copy="body">
+                        <header class="note-card-head">
+                            <span class="note-badge badge-body">图文正文</span>
+                            <button type="button" class="btn-copy" data-section="body">复制</button>
+                        </header>
+                        <p id="body" class="note-body note-body-main"></p>
+                    </article>
+
+                    <article class="note-card" data-copy="cta">
+                        <header class="note-card-head">
+                            <span class="note-badge">结尾引导</span>
+                            <button type="button" class="btn-copy" data-section="cta">复制</button>
+                        </header>
+                        <p id="cta" class="note-body"></p>
+                    </article>
+
+                    <article class="note-card" data-copy="hashtags">
+                        <header class="note-card-head">
+                            <span class="note-badge badge-tag">话题标签</span>
+                            <button type="button" class="btn-copy" data-section="hashtags">复制</button>
+                        </header>
+                        <div id="hashtags" class="tag-cloud"></div>
+                    </article>
+
+                    <article class="note-card note-card-tips">
+                        <header class="note-card-head">
+                            <span class="note-badge badge-tips">拍摄提示</span>
+                        </header>
+                        <p id="tips" class="note-tips"></p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>文案在本地/服务器生成，不上传第三方 · 公网部署见项目内「部署说明.txt」</p>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
