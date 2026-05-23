@@ -1,0 +1,82 @@
+═══════════════════════════════════════════════════════
+  第一步已完成：本地 Git 仓库 + 首次提交
+═══════════════════════════════════════════════════════
+
+项目路径：c:\Users\精灵王\123
+当前分支：main
+
+
+═══════════════════════════════════════════════════════
+  第二步：在 GitHub 创建空仓库（约 2 分钟）
+═══════════════════════════════════════════════════════
+
+1. 浏览器打开 https://github.com 并登录（没有账号先注册）
+
+2. 右上角 「+」→ New repository
+
+3. 填写：
+   - Repository name：douyin-copywriter（或任意英文名）
+   - 选择 Public
+   - 不要勾选 Add a README file（保持空仓库）
+
+4. 点 Create repository
+
+5. 复制页面上的仓库地址，形如：
+   https://github.com/你的用户名/douyin-copywriter.git
+
+
+═══════════════════════════════════════════════════════
+  第三步：把代码推送到 GitHub
+═══════════════════════════════════════════════════════
+
+在项目文件夹 c:\Users\精灵王\123 中：
+
+方式 A（推荐）— 运行脚本：
+
+  右键「upload_github.ps1」→ 使用 PowerShell 运行
+  按提示输入仓库地址，或直接在 PowerShell 执行：
+
+  cd "c:\Users\精灵王\123"
+  .\upload_github.ps1 -RepoUrl "https://github.com/你的用户名/douyin-copywriter.git"
+
+方式 B — 手动命令：
+
+  cd "c:\Users\精灵王\123"
+  git remote add origin https://github.com/你的用户名/douyin-copywriter.git
+  git push -u origin main
+
+首次推送会弹出 GitHub 登录窗口，按提示完成授权即可。
+
+
+═══════════════════════════════════════════════════════
+  第四步：部署到公网（Render）
+═══════════════════════════════════════════════════════
+
+1. 打开 https://render.com 注册/登录
+
+2. 点击 New → Blueprint
+
+3. 连接 GitHub，选择刚上传的 douyin-copywriter 仓库
+
+4. 确认 render.yaml 被识别，点击 Apply / Deploy
+
+5. 等待约 3～5 分钟，复制 Public URL，例如：
+   https://douyin-copywriter.onrender.com
+
+6. 把该链接发微信，全国任何人可打开
+
+
+═══════════════════════════════════════════════════════
+  常见问题
+═══════════════════════════════════════════════════════
+
+Q：push 时要求用户名密码？
+A：GitHub 已不支持密码推送，请用浏览器登录弹窗，或安装
+   GitHub Desktop：https://desktop.github.com
+
+Q：Render 部署失败？
+A：确认仓库里包含 app.py、requirements.txt、render.yaml、
+   templates、static 文件夹。
+
+Q：链接打开很慢？
+A：免费版休眠后首次访问需等待约 30 秒唤醒，属正常现象。
